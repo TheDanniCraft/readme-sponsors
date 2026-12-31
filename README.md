@@ -2,6 +2,8 @@
 
 Writes the current sponsors of a [TheDanniCraft](https://github.com/TheDanniCraft) project into its README. The sponsors come from [donate.thedannicraft.de](https://donate.thedannicraft.de).
 
+It is made for my own projects and is not on the GitHub Marketplace.
+
 It changes only what stands between the marks, and only commits when something changed.
 
 ## Setup
