@@ -1,0 +1,34 @@
+name: Sponsors in README
+description: Writes the current sponsors of a TheDanniCraft project into its README.
+author: TheDanniCraft
+branding:
+  icon: heart
+  color: yellow
+inputs:
+  project:
+    description: The id of the project on the donation page, for example activity-log.
+    required: true
+  url:
+    description: Address of the donation page.
+    default: https://donate.thedannicraft.de
+  file:
+    description: The file with the marks.
+    default: README.md
+  token:
+    description: Needs "contents write", and "pull requests write" when pull-request is true.
+    default: ${{ github.token }}
+  pull-request:
+    description: Set to true to open a pull request instead of writing to the branch. Needed when the branch is protected.
+    default: "false"
+  labels:
+    description: Labels for the pull request, separated by commas.
+    default: ""
+  message:
+    description: The commit message.
+    default: "📝 Update sponsors in README"
+outputs:
+  changed:
+    description: true if something was written.
+runs:
+  using: node24
+  main: index.mjs
