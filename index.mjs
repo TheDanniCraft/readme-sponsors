@@ -1,5 +1,5 @@
 import { appendFileSync } from "node:fs";
-import { updateReadme } from "./update-readme.mjs";
+import { styleQuery, updateReadme } from "./update-readme.mjs";
 
 const input = (name) => (process.env[`INPUT_${name.toUpperCase()}`] ?? "").trim();
 const { GITHUB_REPOSITORY: repository, GITHUB_API_URL: api = "https://api.github.com", GITHUB_OUTPUT: output } = process.env;
@@ -22,7 +22,7 @@ const github = (path, method = "GET", body) =>
 
 async function run() {
 	const file = input("file").split("/").map(encodeURIComponent).join("/");
-	const { blocks } = await ask(`${input("url").replace(/\/+$/, "")}/api/readme/${encodeURIComponent(input("project"))}`);
+	const { blocks } = await ask(`${input("url").replace(/\/+$/, "")}/api/readme/${encodeURIComponent(input("project"))}${styleQuery(input("style"), input("css"))}`);
 	const { default_branch: base } = await github("");
 	const read = (branch) => github(`/contents/${file}?ref=${encodeURIComponent(branch)}`);
 	const write = (branch, content, sha) => github(`/contents/${file}`, "PUT", { branch, sha, message: input("message"), content: Buffer.from(content).toString("base64") });
